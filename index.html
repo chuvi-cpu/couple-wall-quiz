@@ -346,8 +346,8 @@ function home(){
       <button class="way lead" id="solo">
         <div>
           <div class="n">01 / 我一个人测</div>
-          <div class="t">先答你的，再猜他的</div>
-          <div class="d">不用等他配合，5 分钟出图</div>
+          <div class="t">答两遍，两遍都是你</div>
+          <div class="d">先答你自己，再猜他会怎么选——量的是你眼里的墙</div>
         </div><div class="ar">→</div>
       </button>
       <button class="way" id="asA">
@@ -365,7 +365,7 @@ function home(){
         </div><div class="ar">→</div>
       </button>
     </div>
-    <div class="h-foot">两个人都只答自己真会做的，不要替对方想。<br>答完才显示差异，期间谁都看不到对方的答案。</div>
+    <div class="h-foot">双人模式：两人各答各的，别替对方想。<br>一个人测：第二遍就是你的预判，答完直接出图。</div>
   </section>`;
   document.getElementById('solo').onclick=()=>{ MODE='solo';ansMe=[];ansHim=[];round=0;ans=[];step=0;quiz('S'); };
   document.getElementById('asA').onclick=()=>{ MODE='invite';ans=[];step=0;quiz('A'); };
@@ -445,10 +445,10 @@ function bridge(){
   ${hdr('STEP 02 / 02')}
   <section class="pg">
     <div class="small">HALF DONE</div>
-    <div class="big">现在<br>换他的视角</div>
-    <p>你的 12 题答完了。<br>接下来同样的 12 题，请你<strong style="color:var(--ink)">站在他的角度</strong>再答一遍。</p>
-    <p style="color:var(--dim2);font-size:12px">这一步的关键不是猜得准。是你以为的他，和真实的他，差在哪。</p>
-    <button class="btn acc" id="go">换 他 的 视 角 继 续</button>
+    <div class="big">现在<br>替他答一遍</div>
+    <p>你的 12 题答完了。<br>接下来同样的 12 题，<strong style="color:var(--ink)">按你的判断，想想他会选哪个</strong>。</p>
+    <p style="color:var(--dim2);font-size:12px">不用真去问他。这一遍答的是「你以为的他」——墙厚不厚，就看这两遍差多远。</p>
+    <button class="btn acc" id="go">按 我 以 为 的 他 继 续</button>
     <button class="btn gh" id="back">回 上 一 页</button>
   </section>`;
   document.getElementById('go').onclick=()=>{ round=1; step=0; ans=[]; quiz('S'); window.scrollTo({top:0,behavior:'instant'}); };
