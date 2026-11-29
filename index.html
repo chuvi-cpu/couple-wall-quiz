@@ -278,7 +278,7 @@ function toPct(s){
 const WALL={
  D:{
   head:'靠得多近',
-  none:'不是墙。你们对"多近"的胃口几乎一样，这件事不用再商量。',
+  none:'不是墙。你们对「多近」的胃口几乎一样，这件事不用再商量。',
   thin:'这道墙很薄。你们对"要多黏"的胃口差不多，不会一个人贴着、一个人退着。',
   mid:'你在靠近这件事上，比他多要一点（或少要一点）。这种差不会吵架，但会累——一个人总在等，一个人总在被等。',
   thick:'这道墙最厚。一个觉得"在一起就该在一起"，一个觉得"各自待着才是舒服"。这不是爱不爱的问题，是两套默认设置。',
@@ -535,7 +535,7 @@ function showReport(a1,a2,me){
     <div class="blk">
       <h3><b>01</b>最厚的一道 · ${main.x.n}（${main.t}）</h3>
       <span class="tagline">${main.lv[0]} / ${main.x.q}</span>
-      <p>${WALL[main.x.k][main.lv[1]]}</p>
+      <p>${main.lv[1]==='none'?'四道里它最高，但都不高。':main.lv[1]==='thin'?'四道里它最高，绝对值也不高。':'}${WALL[main.x.k][main.lv[1]]}</p>
     </div>
 
     <div class="blk">
