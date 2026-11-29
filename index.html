@@ -170,6 +170,10 @@ textarea{width:100%;background:none;border:0;color:var(--ink);font-family:var(--
 .qv-diff .qv-d{border-left-color:rgba(255,106,19,.55);color:#B4BBB0}
 .qv-d b{color:var(--acc);font-weight:700;margin-right:6px}
 .qv-same .qv-d{color:#6E756B}
+.qv-say{margin-top:7px;font-size:10.5px;line-height:1.85;color:#8E958A;padding-left:10px;
+  border-left:1px solid rgba(233,229,218,.14)}
+.qv-say b{display:inline-block;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--dim2);
+  margin-right:6px;vertical-align:1px}
 
 .inst{margin:12px 0 14px;padding:12px 13px;border:1px dashed rgba(233,229,218,.14)}
 .inst em{display:block;font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
@@ -448,6 +452,26 @@ const QDIFF=[
  '一个要现在，一个要明天。时间差就是距离。'
 ];
 
+const SIGN={
+ D:['你发的消息他回得越来越短，但每次都会回','一起出门他走在前面半步，你不叫他不会回头','他记得你所有忌口，但从没问过你想要什么'],
+ S:['你哭的时候他说「别哭了」，然后起身去倒水','你问他今天怎么样，他说「还行」，然后反过来问你','吵架时那句「你想多了」，比骂人更让你炸'],
+ R:['每次吵完是他先递东西，但从不提那件事','你说「我们谈谈」，他说「有什么好谈的」','三天后一切照旧，像什么都没发生过'],
+ G:['你说「以后」，他说「到时候再说」','他计划过旅行、计划过工作，没计划过你们','朋友问「你们什么打算」，你替他答「顺其自然」']
+};
+const SAY=[
+ '「今天累吗？想听你说两句」——把「几点回」换成「我想听你说」',
+ '「我有点失望，不是怪你，是想让你知道」——失望说出口，才不会变成记账',
+ '「我现在不想说话，你抱着我就行」——要什么就直接要，他猜不到',
+ '「刚那条是谁呀，我有点在意」——把在意说出来，比一个人扣着强一百倍',
+ '「这个我说过三次了，我有点挫败」——说感受，不说次数，指责就变成求助',
+ '「我睡不着，你能不能陪我十分钟」——他先睡不是不管你，是不知道你要什么',
+ '「下次带我去吧，我想看看你的朋友」——别问「为什么不带我」，那是审问',
+ '「我要的不是热水，是你」——这句话说出来，比赌气三天有用',
+ '「你记得我不吃什么，我挺感动的；下次也问问我喜欢什么」——先肯定再请求，他才听得进',
+ '「我不是要你现在定，我想知道你在想什么」——把「定」换成「想」，他就不躲了',
+ '「这个我可能用不上，但你挑的时候在想什么？」——先接住心意，再说实话',
+ '「我睡不着，想跟你说会儿话，你困就先睡」——把「摇醒他」换成「给他选择」'
+];
 function wallLevel(t){
   if(t<12) return ['不是墙','none'];
   if(t<25) return ['薄墙','thin'];
@@ -678,6 +702,7 @@ function showReport(a1,a2,me){
       <p>${WALL[w.x.k][w.lv[1]]}</p>
       <div class="dwall-sub"><em>你要的这边</em><p>${BIAS[w.x.k][side]}</p></div>
       <div class="dwall-sub"><em>最容易误读的地方</em><p>${MISREAD[w.x.k]}</p></div>
+      <div class="dwall-sub"><em>生活里长这样</em><p>${SIGN[w.x.k].map(t=>'· '+t).join('<br>')}</p></div>
     </div>`;
   });
   const deepMain=deepArr[0], deepRest=deepArr.slice(1).join('');
@@ -692,6 +717,7 @@ function showReport(a1,a2,me){
       <div class="qv-r"><span>你</span><p>${yl}</p></div>
       <div class="qv-r"><span>你以为的他</span><p>${ol}</p></div>
       <div class="qv-d">${same?'这一题你们对得上。':'<b>差在这里</b>' + QDIFF[i]}</div>
+      <div class="qv-say"><b>换个说法</b>${SAY[i]}</div>
     </div>`;
   }).join('');
   const sameCnt = youAns.filter((v,i)=>v===otherAns[i]).length;
