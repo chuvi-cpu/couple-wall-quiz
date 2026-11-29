@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1310">
+<title>你们之间有几道墙 · 关系卡点测试</title>
+<meta name="description" content="不测你们配不配。测你们卡在哪，谁是那堵墙，先拆哪一道。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="你们之间有几道墙 · 关系卡点测试">
+<meta property="og:description" content="12 个场景，四个方向，量出你们之间的四道墙。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230E1310'/%3E%3Crect x='16' y='40' width='68' height='8' fill='%23FF6A13'/%3E%3Crect x='16' y='52' width='44' height='8' fill='%23E9E5DA'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0E1310; --ink:#E9E5DA; --dim:#7C857C; --dim2:#4A534B;
+  --acc:#FF6A13; --acc2:#C24A06;
+  --line:rgba(233,229,218,.15); --line2:rgba(233,229,218,.06);
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(233,229,218,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(233,229,218,.028) 1px,transparent 1px);
+  background-size:28px 28px}
+.page{max-width:480px;margin:0 auto;min-height:100vh;padding:0 20px 56px;position:relative;z-index:1;overflow-x:hidden}
+@media(min-width:640px){body{background:#080B09}.page{box-shadow:0 0 100px rgba(0,0,0,.9)}}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.small{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--dim2);text-transform:uppercase}
+
+/* 顶栏 */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;border-bottom:1px solid var(--line)}
+.top b{font-size:11.5px;letter-spacing:.08em;font-weight:700}
+.top span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--dim2)}
+
+/* 首页 */
+.home{padding-top:34px}
+.eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--acc);margin-bottom:18px}
+.h-title{font-size:clamp(36px,12vw,52px);font-weight:800;line-height:1.04;letter-spacing:-.04em;margin:0}
+.h-title em{font-style:normal;color:var(--acc)}
+.h-sub{font-size:13px;color:#A9B0A6;line-height:1.95;margin:18px 0 0}
+.h-sub b{color:var(--ink);font-weight:600}
+
+/* 墙体示意 */
+.wall-demo{margin:26px 0 30px;padding:16px 14px;border:1px solid var(--line);position:relative}
+.wall-demo .wd-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--dim2);margin-bottom:14px}
+.wd-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.wd-row:last-child{margin-bottom:0}
+.wd-row span{width:26px;font-family:var(--mono);font-size:9px;color:var(--dim2);flex:none}
+.wd-bar{height:13px;flex:1;position:relative;background:var(--line2)}
+.wd-bar i{position:absolute;left:0;top:0;bottom:0;display:block;
+  background:repeating-linear-gradient(45deg,var(--acc) 0 2px,#0E1310 2px 5px)}
+
+/* 入口 */
+.ways{margin-top:6px;display:flex;flex-direction:column;gap:10px}
+.way{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
+  padding:16px 15px;border:1px solid var(--line);background:rgba(233,229,218,.022);transition:border-color .18s}
+.way:active{border-color:var(--acc)}
+.way .n{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--acc);margin-bottom:5px}
+.way .t{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.way .d{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.6}
+.way .ar{font-family:var(--mono);color:var(--dim2);font-size:15px;flex:none}
+.way.lead{border-color:rgba(255,106,19,.45);background:rgba(255,106,19,.05)}
+.way.lead .ar{color:var(--acc)}
+.h-foot{font-size:10.5px;color:var(--dim2);line-height:1.85;margin-top:22px}
+
+/* 答题 */
+.qtop{display:flex;align-items:flex-end;justify-content:space-between;margin-top:26px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.qnum{font-family:var(--mono);font-size:44px;font-weight:300;line-height:.9;letter-spacing:-.03em}
+.qnum s{text-decoration:none;font-size:13px;color:var(--dim2);margin-left:2px}
+.qtxt{font-size:20px;font-weight:700;line-height:1.55;letter-spacing:-.01em;margin:24px 0 8px}
+.qhint{font-size:11px;color:var(--dim2);margin:0 0 20px;font-family:var(--mono);letter-spacing:.04em}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:14px 13px;border:1px solid var(--line);
+  background:rgba(233,229,218,.02);border-left:2px solid transparent;transition:.16s}
+.opt .k{font-family:var(--mono);font-size:9.5px;color:var(--dim2);flex:none;margin-top:2px;width:12px}
+.opt .v{font-size:13.5px;line-height:1.6}
+.opt:active{border-color:rgba(255,106,19,.4)}
+.opt.sel{border-left-color:var(--acc);background:rgba(255,106,19,.08)}
+.opt.sel .k{color:var(--acc)}
+.qbot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;
+  padding-top:14px;border-top:1px solid var(--line2)}
+.qbot button{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);padding:8px 0}
+.qbot button:disabled{color:var(--dim2);opacity:.4}
+.hintbar{margin-top:14px;padding:10px 12px;border-left:2px solid var(--acc);background:rgba(255,106,19,.07);
+  font-size:11.5px;line-height:1.75;color:#B5B0A5}
+.hintbar b{color:var(--ink)}
+
+/* 通用页 */
+.pg{padding-top:30px}
+.big{font-size:clamp(28px,9vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin:14px 0 16px}
+.pg p{font-size:13px;color:#A9B0A6;line-height:1.95;margin:0 0 14px}
+.btn{display:block;width:100%;padding:15px;text-align:center;font-size:14px;font-weight:700;letter-spacing:.06em;margin-top:10px;border:1px solid transparent}
+.btn.acc{background:var(--acc);color:#160700}
+.btn.gh{border-color:var(--line);color:var(--dim);font-weight:500;font-size:12.5px}
+.btn:active{opacity:.85}
+.linkbox{margin:16px 0;padding:13px;border:1px solid var(--line);background:rgba(233,229,218,.025)}
+.lb-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--dim2);margin-bottom:9px}
+.lb-u{font-family:var(--mono);font-size:10.5px;line-height:1.65;color:var(--ink);word-break:break-all}
+.tip{font-size:10px;color:var(--dim2);line-height:1.7;margin-top:14px;text-align:center}
+textarea{width:100%;background:none;border:0;color:var(--ink);font-family:var(--mono);font-size:11px;line-height:1.7;outline:none;resize:none}
+
+/* 结果 */
+.rp{padding-top:26px}
+.rp-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;color:var(--acc)}
+.score{display:flex;align-items:flex-end;gap:8px;margin:10px 0 2px}
+.score b{font-family:var(--mono);font-size:76px;font-weight:200;line-height:.85;letter-spacing:-.05em}
+.score i{font-family:var(--mono);font-size:15px;font-style:normal;color:var(--dim2);margin-bottom:8px}
+.score-l{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--dim2);margin-bottom:22px}
+.verdict{font-size:22px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin:0 0 12px}
+.verdict em{font-style:normal;color:var(--acc)}
+.rp-lead{font-size:13px;color:#A9B0A6;line-height:1.95;margin:0 0 26px}
+
+/* 墙图 */
+.wmap{margin:0 0 30px;padding:18px 15px;border:1px solid var(--line);background:rgba(233,229,218,.02)}
+.wmap-k{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;padding-bottom:11px;border-bottom:1px solid var(--line2)}
+.wmap-k b{font-size:12px;letter-spacing:.04em}
+.wmap-k span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--dim2)}
+.wrow{margin-bottom:16px}
+.wrow:last-child{margin-bottom:0}
+.wrow-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.wrow-h b{font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.wrow-h em{font-family:var(--mono);font-size:9px;font-style:normal;color:var(--dim2);margin-left:7px;letter-spacing:.1em}
+.wrow-h s{font-family:var(--mono);font-size:11px;text-decoration:none;color:var(--acc)}
+.wrow-t{height:16px;background:var(--line2);position:relative;overflow:hidden}
+.wrow-t i{position:absolute;left:0;top:0;bottom:0;display:block;background:repeating-linear-gradient(45deg,var(--acc) 0 2px,#0E1310 2px 5px)}
+.wrow-t u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
+.wrow-f{display:flex;justify-content:space-between;margin-top:5px;font-family:var(--mono);font-size:8px;color:var(--dim2);letter-spacing:.1em}
+
+/* 区块 */
+.blk{border-top:1px solid var(--line);padding:20px 0 4px;margin-top:6px}
+.blk h3{margin:0 0 10px;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.5}
+.blk h3 b{color:var(--acc);font-family:var(--mono);font-size:10px;font-weight:400;margin-right:9px;letter-spacing:.1em}
+.blk p{font-size:12.5px;color:#A9B0A6;line-height:1.95;margin:0 0 11px}
+.blk p b{color:var(--ink);font-weight:600}
+.tagline{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--acc);
+  border:1px solid rgba(255,106,19,.4);padding:2px 7px;margin-bottom:10px}
+
+/* 解锁 */
+.hb-lock{max-height:170px;overflow:hidden;pointer-events:none;user-select:none;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
+body.hb-un .hb-lock{max-height:none;overflow:visible;pointer-events:auto;user-select:auto;-webkit-mask-image:none;mask-image:none}
+body.hb-un #hbCard{display:none}
+#hbCard{margin:24px 0;padding:20px 17px;border:1px solid rgba(255,106,19,.55);background:#141917;position:relative}
+#hbCard .hb-tag{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--acc);
+  border:1px solid rgba(255,106,19,.45);padding:3px 8px;margin-bottom:12px}
+#hbCard h4{margin:0 0 8px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+#hbCard p{margin:0;font-size:11.5px;line-height:1.9;color:#8E958A}
+#hbBuy{display:block;width:100%;margin-top:14px;padding:15px 8px;background:var(--acc);color:#160700;border:0;
+  font-size:15px;font-weight:800;letter-spacing:.05em}
+#hbBuy.done{background:none;border:1px solid var(--acc);color:var(--acc)}
+.hb-sub{margin-top:9px !important;text-align:center;font-size:10.5px !important}
+.hb-inp{display:flex;gap:6px;margin-top:14px}
+.hb-inp input{flex:1;min-width:0;background:none;border:1px solid rgba(233,229,218,.2);color:var(--ink);
+  padding:11px;font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-align:center;text-transform:uppercase;outline:none}
+.hb-inp button{padding:0 15px;background:var(--acc);color:#160700;border:0;font-size:11px;letter-spacing:.08em;font-weight:800}
+#hbErr{color:var(--acc);font-family:var(--mono);font-size:9.5px;margin-top:8px;min-height:12px;text-align:center}
+
+.acts{margin-top:26px}
+.foot{font-size:9.5px;color:var(--dim2);line-height:1.9;margin-top:26px;padding-top:14px;border-top:1px solid var(--line2)}
+
+/* 弹窗 */
+.modal{position:fixed;inset:0;background:rgba(5,7,6,.94);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+.modal.on{display:flex}
+.sheet{width:100%;max-width:400px;max-height:92vh;overflow:auto}
+.sheet img{width:100%;display:block;border:1px solid var(--line)}
+.sheet .mbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet .mbar span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--dim2)}
+.sheet .mbar button{font-family:var(--mono);font-size:16px;color:var(--dim);padding:4px 8px}
+</style>
+</head>
+<body>
+<div class="page"><main id="app"></main></div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="mbar"><span>WALL MAP / 墙体分布图</span><button id="mclose">✕</button></div>
+    <img id="shareImg" alt="">
+    <p style="font-size:10px;color:#5C645B;text-align:center;margin:10px 0 0">长按图片保存</p>
+  </div>
+</div>
+<canvas id="cv" width="1080" height="1440" style="display:none"></canvas>
+
+<script>
+/* ══════════ 四道墙 ══════════ */
+const AXES=[
+ {k:'D',n:'靠近',e:'CLOSENESS',lo:'各自',hi:'贴身',q:'多近才算在一起'},
+ {k:'S',n:'说出',e:'SPEAKING',lo:'自己消化',hi:'当下就说',q:'难受的时候说不说'},
+ {k:'R',n:'收场',e:'RECOVERY',lo:'先冷一冷',hi:'当场说清',q:'吵完了怎么收'},
+ {k:'G',n:'去向',e:'DIRECTION',lo:'顺其自然',hi:'要个明确',q:'这段关系往哪走'}
+];
+
+/* ══════════ 12 个场景 ══════════ */
+const QS=[
+ {q:'他加班到十点，你发"吃了吗"，他回"嗯"。',o:[
+  {l:'再问一句"几点回"，问到他多说两句',s:{D:2,S:1}},
+  {l:'不问了，等他自己说',s:{D:-1,S:-2}},
+  {l:'心里开始想，他是不是不想聊了',s:{D:1,S:-2,G:1}},
+  {l:'回个表情，去忙自己的',s:{D:-2,S:1}}]},
+ {q:'约好周末出门，他早上说临时有事。',o:[
+  {l:'说"那我自己去了"，然后真去了',s:{D:-1,S:1,R:1}},
+  {l:'说"没事你去吧"，然后一整天不高兴',s:{D:1,S:-2}},
+  {l:'问他什么事，能不能改',s:{D:1,S:2}},
+  {l:'说"那下周吧"，其实有点失望',s:{D:0,S:-1}}]},
+ {q:'你哭的时候，他递了纸巾，但一句话没说。',o:[
+  {l:'想让他抱你，但没说出口',s:{D:2,S:-2}},
+  {l:'直接说"你抱我一下"',s:{D:2,S:2}},
+  {l:'觉得他根本不懂你，越哭越凶',s:{D:1,S:-1}},
+  {l:'自己擦干，去洗把脸',s:{D:-2,S:-1}}]},
+ {q:'他手机响了一声，看了一眼就扣过去。',o:[
+  {l:'当场问"谁啊"',s:{D:1,S:2}},
+  {l:'不问，但记下了',s:{D:0,S:-2}},
+  {l:'开玩笑说"有情况啊"',s:{D:1,S:1}},
+  {l:'完全没在意',s:{D:-2}}]},
+ {q:'你说了三遍的事，他又忘了。',o:[
+  {l:'第三次就直接说"我说过三遍了"',s:{S:2,R:1}},
+  {l:'不说，但心里给他记了一笔',s:{S:-2,R:-1}},
+  {l:'笑着再说一遍，"这次记住啊"',s:{S:1}},
+  {l:'算了，自己弄',s:{S:-1,D:-1}}]},
+ {q:'吵完架他先睡了，留你一个人坐着。',o:[
+  {l:'把他叫起来说清楚',s:{R:2,S:2}},
+  {l:'自己坐一会儿，明天再说',s:{R:-2,S:-1}},
+  {l:'躺下但睡不着，等他醒',s:{R:-1,S:-2}},
+  {l:'也睡了，第二天当没发生',s:{R:-2,S:-2}}]},
+ {q:'他朋友聚会，没带你。',o:[
+  {l:'直接问"为什么不带我"',s:{D:1,S:2}},
+  {l:'说"玩得开心"，然后自己难受',s:{D:0,S:-2}},
+  {l:'无所谓，你也有自己的局',s:{D:-2}},
+  {l:'提一句"下次带上我"',s:{D:1,S:1}}]},
+ {q:'你发烧，他说"多喝热水"。',o:[
+  {l:'直接说"我要你过来"',s:{D:2,S:2}},
+  {l:'说"知道了"，然后自己扛',s:{D:0,S:-2}},
+  {l:'想他就是这样的人，不指望',s:{D:-2,S:-1}},
+  {l:'半开玩笑说"就这？"',s:{D:1,S:1}}]},
+ {q:'他记得你不吃什么，但不记得你喜欢什么。',o:[
+  {l:'提醒他"我喜欢的是那个"',s:{S:2,D:1}},
+  {l:'觉得这样也够了',s:{D:-1}},
+  {l:'有点失落，但不说',s:{D:1,S:-2}},
+  {l:'直接问"你知道我喜欢什么吗"',s:{D:1,S:2}}]},
+ {q:'你问"我们以后怎么办"，他说"顺其自然"。',o:[
+  {l:'追问"顺其自然是哪种"',s:{G:2,S:2}},
+  {l:'不问了，但心里没底',s:{G:1,S:-2}},
+  {l:'觉得他不想谈，开始往回退',s:{G:-1,D:-1}},
+  {l:'你自己也确实想顺其自然',s:{G:-2}}]},
+ {q:'他送你的礼物，完全不是你会选的。',o:[
+  {l:'说实话"这个我可能用不上"',s:{S:2}},
+  {l:'说"谢谢，很喜欢"',s:{S:-1,D:-1}},
+  {l:'收下，心里有点凉',s:{D:1,S:-2}},
+  {l:'问他"你怎么挑的这个"',s:{S:1,D:1}}]},
+ {q:'深夜你想说话，他已经睡了。',o:[
+  {l:'摇醒他',s:{D:2,S:2}},
+  {l:'自己刷手机到天亮',s:{D:1,S:-2,R:-1}},
+  {l:'留一条消息，明天他看',s:{S:1,D:0}},
+  {l:'算了，睡吧',s:{D:-2,S:-1}}]}
+];
+
+/* ══════════ 每维可达上限 ══════════ */
+const MX={};
+AXES.forEach(x=>{
+  let m=0;
+  QS.forEach(Q=>{ let b=0; Q.o.forEach(o=>{ b=Math.max(b,Math.abs(o.s[x.k]||0)); }); m+=b; });
+  MX[x.k]=m||1;
+});
+
+function sumAns(a){
+  const s={D:0,S:0,R:0,G:0};
+  QS.forEach((Q,i)=>{ const o=Q.o[a[i]]; if(!o) return; const d=o.s; for(const k in d) s[k]+=d[k]; });
+  return s;
+}
+function toPct(s){
+  const p={};
+  AXES.forEach(x=>{ p[x.k]=Math.max(0,Math.min(100,((s[x.k]/MX[x.k])+1)/2*100)); });
+  return p;
+}
+
+/* ══════════ 墙的文案 ══════════ */
+const WALL={
+ D:{
+  head:'靠得多近',
+  thin:'这道墙很薄。你们对"要多黏"的胃口差不多，不会一个人贴着、一个人退着。',
+  mid:'你在靠近这件事上，比他多要一点（或少要一点）。这种差不会吵架，但会累——一个人总在等，一个人总在被等。',
+  thick:'这道墙最厚。一个觉得"在一起就该在一起"，一个觉得"各自待着才是舒服"。这不是爱不爱的问题，是两套默认设置。',
+  fix:'不要用感觉谈距离，用数字。各自说一个"一周想见几次"，取中间值。感觉永远谈不拢，数字可以。'
+ },
+ S:{
+  head:'说不说得出口',
+  thin:'这道墙很薄。难受的时候，你们说和不说，节奏对得上。',
+  mid:'一个习惯当场说，一个习惯先自己消化。你以为他不说就是没事，他以为你说了就是在闹。',
+  thick:'这道墙最厚。一个把所有话咽下去，一个非要问到底。追的人越追，躲的人越躲——这是最容易耗尽的一种。',
+  fix:'只定一条规则：任何一方说了"我没事"，另一方可以再问一次。把这道门留一条缝，旧账就不会积。'
+ },
+ R:{
+  head:'怎么收场',
+  thin:'这道墙很薄。吵完怎么和好，你们的节奏一致。',
+  mid:'一个要当场说清，一个需要先离开那个场。差的不是态度，是恢复速度。',
+  thick:'这道墙最厚。一个人睡不着要说完，一个人只想先睡。你们不是不合，是用不同的方式止血。',
+  fix:'定一条：可以暂停，但必须约好几小时后回来接着说。"暂停"和"消失"是两件事，说清楚就少一半伤。'
+ },
+ G:{
+  head:'往哪走',
+  thin:'这道墙很薄。你们对这段关系要什么，落在同一个水平线上。',
+  mid:'一个想要明确的说法，一个觉得走着看就行。松的那个人会觉得自己总在被考核。',
+  thick:'这道墙最厚。一个已经在想三年后，一个连下个月都不想谈。这不是谁对，是你们站在不同的时间点上。',
+  fix:'把"你想要什么"写成三句话，具体到行为和频率，交换看。你可能会发现，你们要的东西不冲突，只是从来没说清。'
+ }
+};
+function wallLevel(t){
+  if(t<12) return ['不是墙','thin'];
+  if(t<25) return ['薄墙','thin'];
+  if(t<45) return ['中等','mid'];
+  if(t<70) return ['厚墙','thick'];
+  return ['实墙','thick'];
+}
+
+/* ══════════ 状态 ══════════ */
+const app=document.getElementById('app');
+let step=0, ans=[], ansMe=[], ansHim=[], round=0, MODE='solo', INVITE=null;
+
+/* ══════════ 顶栏 ══════════ */
+function hdr(right){
+  return `<div class="top"><b>你们之间有几道墙</b><span>${right||'WALL MAP / 12'}</span></div>`;
+}
+
+/* ══════════ 首页 ══════════ */
+function home(){
+  const demo = [
+    ['01',72],['02',34],['03',18],['04',56]
+  ].map(d=>`<div class="wd-row"><span>${d[0]}</span><div class="wd-bar"><i style="width:${d[1]}%"></i></div></div>`).join('');
+
+  app.innerHTML = `
+  ${hdr('WALL MAP')}
+  <section class="home">
+    <div class="eyebrow">NOT A MATCH TEST / 2026</div>
+    <h1 class="h-title">你们之间<br>有几道<em>墙</em></h1>
+    <p class="h-sub">不测你们配不配。<b>测你们卡在哪。</b><br>12 个真实场景，量出四个方向的墙有多厚——<br>哪道是你们真的差，哪道只是你想多了。</p>
+    <div class="wall-demo">
+      <div class="wd-k">墙体分布 / 示意</div>
+      ${demo}
+    </div>
+    <div class="ways">
+      <button class="way lead" id="solo">
+        <div>
+          <div class="n">01 / 我一个人测</div>
+          <div class="t">先答你的，再猜他的</div>
+          <div class="d">不用等他配合，5 分钟出图</div>
+        </div><div class="ar">→</div>
+      </button>
+      <button class="way" id="asA">
+        <div>
+          <div class="n">02 / 我先答，把他叫来</div>
+          <div class="t">我做那 12 道题</div>
+          <div class="d">答完生成链接，两人各答各的，最准</div>
+        </div><div class="ar">→</div>
+      </button>
+      <button class="way" id="asB">
+        <div>
+          <div class="n">03 / 他邀请我</div>
+          <div class="t">我收到了链接</div>
+          <div class="d">把链接粘进来，答完立刻出图</div>
+        </div><div class="ar">→</div>
+      </button>
+    </div>
+    <div class="h-foot">两个人都只答自己真会做的，不要替对方想。<br>答完才显示差异，期间谁都看不到对方的答案。</div>
+  </section>`;
+  document.getElementById('solo').onclick=()=>{ MODE='solo';ansMe=[];ansHim=[];round=0;ans=[];step=0;quiz('S'); };
+  document.getElementById('asA').onclick=()=>{ MODE='invite';ans=[];step=0;quiz('A'); };
+  document.getElementById('asB').onclick=()=>pasteInvite();
+}
+
+/* ══════════ 粘贴邀请 ══════════ */
+function pasteInvite(){
+  app.innerHTML=`
+  ${hdr('OPEN LINK')}
+  <section class="pg">
+    <div class="small">STEP 01</div>
+    <div class="big">把那个链接<br>粘进来</div>
+    <p>他发你的应该是一串带 <strong style="color:var(--ink)">#s=</strong> 的链接。直接粘下面，或者直接打开也行。</p>
+    <div class="linkbox">
+      <div class="lb-k">INVITE LINK</div>
+      <textarea id="paste" rows="3" placeholder="https://...#s=abcd..."></textarea>
+    </div>
+    <button class="btn acc" id="go">开 始 答 题</button>
+    <button class="btn gh" id="back">回 上 一 页</button>
+    <div class="tip">粘不全也没事，只要有 #s= 后面那串字母就可以</div>
+  </section>`;
+  document.getElementById('back').onclick=home;
+  document.getElementById('go').onclick=()=>{
+    const v=(document.getElementById('paste').value||'').trim();
+    const m=v.match(/s=([a-d]{12})/)||v.match(/^([a-d]{12})$/);
+    if(!m){ alert('没识别到邀请码，请确认链接里有一段 #s='); return; }
+    INVITE=m[1]; ans=[]; step=0; quiz('B');
+  };
+}
+
+/* ══════════ 答题 ══════════ */
+function quiz(who){
+  const i=step, Q=QS[i], sel=ans[i];
+  const second = (who==='S' && round===1);
+  app.innerHTML=`
+  ${hdr(who==='S'?(second?'HIS SIDE':'YOUR SIDE'):'YOUR SIDE')}
+  ${second?`<div class="hintbar">现在这 12 题，请站在<strong>他</strong>的角度，选他最可能做的那一个。<br>不是你希望他做的。</div>`:''}
+  <div class="qtop">
+    <div class="qnum">${String(i+1).padStart(2,'0')}<s>/12</s></div>
+    <div class="small" style="padding-bottom:8px">${second?'HIS ANSWER':'YOUR ANSWER'}</div>
+  </div>
+  <h2 class="qtxt">${Q.q}</h2>
+  <p class="qhint">选你真会做的那个，不是应该做的</p>
+  <div class="opts">
+    ${Q.o.map((o,j)=>`<button class="opt ${sel===j?'sel':''}" data-j="${j}">
+      <span class="k">${'ABCD'[j]}</span><span class="v">${o.l}</span></button>`).join('')}
+  </div>
+  <div class="qbot">
+    <button id="back" ${i===0?'disabled':''}>← 上一题</button>
+    <span class="small">${sel==null?'CHOOSE':'SELECTED'}</span>
+  </div>`;
+  app.querySelectorAll('.opt').forEach(el=>{
+    el.onclick=()=>{
+      if(el.classList.contains('sel')) return;
+      ans[i]=+el.dataset.j;
+      el.classList.add('sel');
+      setTimeout(()=>{
+        if(i===QS.length-1){
+          if(who==='S'){
+            if(round===0){ ansMe=ans.slice(); bridge(); }
+            else { ansHim=ans.slice(); showReport(ansMe,ansHim,'me'); }
+          }
+          else if(who==='A') invitePage();
+          else showReport(dec(INVITE),ans,'him');
+        } else { step++; quiz(who); window.scrollTo({top:0,behavior:'instant'}); }
+      },280);
+    };
+  });
+  const b=document.getElementById('back');
+  if(b) b.onclick=()=>{ if(step>0){step--;quiz(who);window.scrollTo({top:0,behavior:'instant'});} };
+}
+
+/* ══════════ 中场 ══════════ */
+function bridge(){
+  app.innerHTML=`
+  ${hdr('STEP 02 / 02')}
+  <section class="pg">
+    <div class="small">HALF DONE</div>
+    <div class="big">现在<br>换他的视角</div>
+    <p>你的 12 题答完了。<br>接下来同样的 12 题，请你<strong style="color:var(--ink)">站在他的角度</strong>再答一遍。</p>
+    <p style="color:var(--dim2);font-size:12px">这一步的关键不是猜得准。是你以为的他，和真实的他，差在哪。</p>
+    <button class="btn acc" id="go">换 他 的 视 角 继 续</button>
+    <button class="btn gh" id="back">回 上 一 页</button>
+  </section>`;
+  document.getElementById('go').onclick=()=>{ round=1; step=0; ans=[]; quiz('S'); window.scrollTo({top:0,behavior:'instant'}); };
+  document.getElementById('back').onclick=()=>{ round=0; step=0; ans=[]; home(); };
+}
+
+/* ══════════ 编码 / 解码 ══════════ */
+function enc(a){ return a.map(i=>'abcd'[i]).join(''); }
+function dec(s){ if(!s) return null; const r=[...s].map(c=>'abcd'.indexOf(c)); return r.length===QS.length&&r.every(v=>v>=0)?r:null; }
+
+/* ══════════ 邀请页 ══════════ */
+function invitePage(){
+  const code=enc(ans);
+  const link=location.origin+location.pathname+'#s='+code;
+  app.innerHTML=`
+  ${hdr('WAITING')}
+  <section class="pg">
+    <div class="small">STEP 02 / 你的部分完成了</div>
+    <div class="big">现在<br>把他叫过来</div>
+    <p>报告要他答同一套题才会出现——这也是规则：<strong style="color:var(--ink)">不能一个人替两个人做完</strong>。</p>
+    <div class="linkbox"><div class="lb-k">把这条发给他</div><div class="lb-u" id="lk">${link}</div></div>
+    <button class="btn acc" id="copy">复 制 链 接</button>
+    <button class="btn gh" id="preview">先看看他会看到什么</button>
+    <button class="btn gh" id="again">重 新 答 一 遍</button>
+    <div class="tip">他答完会拿到一张墙图，可以直接回传给你</div>
+  </section>`;
+  document.getElementById('copy').onclick=async()=>{
+    try{ await navigator.clipboard.writeText(link); document.getElementById('copy').textContent='已 复 制'; }
+    catch(e){ prompt('复制这条链接发给他：',link); }
+  };
+  document.getElementById('preview').onclick=()=>{ INVITE=code; ans=[]; step=0; quiz('B'); };
+  document.getElementById('again').onclick=()=>{ ans=[]; step=0; quiz('A'); };
+}
+
+/* ══════════ 报告 ══════════ */
+function showReport(a1,a2,me){
+  const s1=sumAns(a1), s2=sumAns(a2);
+  const p1=toPct(s1), p2=toPct(s2);
+
+  const walls=AXES.map(x=>{
+    const t=Math.round(Math.abs(p1[x.k]-p2[x.k]));
+    return {x, t, a:p1[x.k], b:p2[x.k], lv:wallLevel(t)};
+  }).sort((m,n)=>n.t-m.t);
+
+  const total=Math.round(walls.reduce((s,w)=>s+w.t,0)/4);
+  const main=walls[0], second=walls[1], thin=walls[walls.length-1];
+
+  let verdict, lead;
+  if(total<20){ verdict='你们之间<em>几乎没墙</em>。'; lead='四个方向都对得上。这种关系的问题不是墙，是太顺了——顺到没人再问对方想要什么。'; }
+  else if(total<38){ verdict='你们有墙，<em>但都很薄</em>。'; lead='大部分事情上你们是一路人。那几道薄墙不会塌，但会一直硌在那儿，看谁先忍不住说。'; }
+  else if(total<55){ verdict='你们的墙<em>不多，但有一道很实</em>。'; lead='三道小墙可以绕，最厚那道绕不过去。你们的力气基本都花在它身上了，只是没人承认。'; }
+  else if(total<72){ verdict='你们隔着一堵<em>承重墙</em>。'; lead='不是谁变了，是从一开始对"在一起"的理解就不一样。这个差不会被时间磨平，只会被时间放大。'; }
+  else { verdict='你们的墙<em>比想象中厚得多</em>。'; lead='四个方向里三个对不上。你们不是不爱，是在用两种语言说同一件事——而彼此都以为对方听懂了。'; }
+
+  const meIsA = me==='me' || me==='a';
+  const L=meIsA?0:1, Rr=meIsA?1:0;
+  const lb=(me==='him'||me==='b')?'他':'你';
+  const rb=(me==='him'||me==='b')?'你':'他';
+
+  const rows=walls.map(w=>{
+    const maxSide=w.a>=w.b?'hi':'lo';
+    const txt=WALL[w.x.k][w.lv[1]];
+    return `<div class="wrow">
+      <div class="wrow-h"><b>${w.x.n}</b><em>${w.x.e}</em><s>${w.t}</s></div>
+      <div class="wrow-t"><i style="width:${w.t}%"></i></div>
+      <div class="wrow-f"><span>${w.x.lo}</span><span>${w.lv[0]}</span><span>${w.x.hi}</span></div>
+    </div>`;
+  }).join('');
+
+  app.innerHTML=`
+  ${hdr('WALL MAP')}
+  <section class="rp">
+    <div class="rp-k">WALL MAP / 墙体分布</div>
+    <div class="score"><b>${walls.length}</b><i>道</i></div>
+    <div class="score-l">AVG THICKNESS · 平均厚度 ${total}</div>
+    <h2 class="verdict">${verdict}</h2>
+    <p class="rp-lead">${lead}</p>
+
+    <div class="wmap">
+      <div class="wmap-k"><b>四个方向的墙</b><span>THICKNESS 0—100</span></div>
+      ${rows}
+    </div>
+
+    <div class="blk">
+      <h3><b>01</b>最厚的一道 · ${main.x.n}（${main.t}）</h3>
+      <span class="tagline">${main.lv[0]} / ${main.x.q}</span>
+      <p>${WALL[main.x.k][main.lv[1]]}</p>
+    </div>
+
+    <div class="blk">
+      <h3><b>02</b>最薄的一道 · ${thin.x.n}（${thin.t}）</h3>
+      <p>${WALL[thin.x.k][thin.lv[1]]}</p>
+    </div>
+
+    <div class="blk">
+      <h3><b>03</b>这道墙是谁垒的</h3>
+      <p id="whoWall"></p>
+    </div>
+
+    <div class="blk">
+      <h3><b>04</b>先拆哪一道</h3>
+      <p>${WALL[main.x.k].fix}</p>
+    </div>
+
+    <div class="blk">
+      <h3><b>05</b>留给你的一个问题</h3>
+      <p id="lastQ"></p>
+    </div>
+
+    <div class="acts">
+      <button class="btn acc" id="share">生 成 我 的 墙 图</button>
+      <button class="btn gh" id="sendback">复 制 墙 图 链 接（发回给他）</button>
+      <button class="btn gh" id="restart">从 头 再 来</button>
+    </div>
+    <div class="foot">12 个场景 × 4 个方向 · 结果为两人答案的差异测量，不构成任何关系诊断</div>
+  </section>`;
+
+  // 谁垒的
+  const diff=main.a-main.b;
+  const who=Math.abs(diff)<8
+    ? '这道墙不是谁垒的。你们确实不一样，而且两边都觉得自己没错——所以它会一直立在那儿，除非有一个人先承认"我们就是不一样"。'
+    : (diff>0
+        ? `这道墙主要是<b>你这边垒起来的</b>。在"${main.x.n}"上你要得比他多，而你没说，或者说了他没接住。墙的厚度里，有一半是没出口的话。`
+        : `这道墙主要是<b>他那边垒起来的</b>。在"${main.x.n}"上他要得比你多。他不一定会说，但你能感觉到他总差一口气——那不是你的问题，是他没讲清。`);
+
+  // 最后一问
+  const QMAP={
+    D:'如果你们这辈子就保持现在这个距离，你会后悔吗？',
+    S:'你们上一次真正说出心里话，是哪一天？',
+    R:'吵完之后，你们是解决了这件事，还是只是等它自己凉？',
+    G:'如果他明天说"我们就这样吧"，你是松一口气，还是心里一沉？'
+  };
+
+  // 先填内容，再决定要不要锁
+  document.getElementById('whoWall').innerHTML=who;
+  document.getElementById('lastQ').innerHTML=QMAP[main.x.k];
+
+  const blks=[...document.querySelectorAll('.rp .blk')];
+  if(!hbUnlocked() && blks.length>=5){
+    const wrap=document.createElement('div');
+    wrap.className='hb-lock';
+    blks[1].parentNode.insertBefore(wrap,blks[1]);
+    blks.slice(1).forEach(b=>wrap.appendChild(b));
+    wrap.parentNode.insertBefore(hbCard(),wrap);
+  }
+
+  document.getElementById('share').onclick=()=>shareCard(walls,total,verdict,main);
+  document.getElementById('sendback').onclick=async()=>{
+    const full=location.origin+location.pathname+'#r='+enc(a1)+'-'+enc(a2)+'&me='+(me==='him'||me==='b'?'me':'him');
+    try{ await navigator.clipboard.writeText(full); document.getElementById('sendback').textContent='已 复 制 · 发 给 他'; }
+    catch(e){ prompt('复制这条链接发给他：',full); }
+  };
+  document.getElementById('restart').onclick=()=>{ location.hash=''; home(); };
+
+  window.__WALLS={walls,total,verdict,main};
+}
+
+/* ══════════ 授权码 ══════════ */
+const HB_CODE='PAIR22';
+const HB_SHOP='https://www.xiaohongshu.com/user/profile/6492d8e0000000000f0059a3';
+function hbUnlocked(){ try{ return localStorage.getItem('hb_ok_pair')==='1'; }catch(e){ return false; } }
+function hbSetUn(){
+  try{ localStorage.setItem('hb_ok_pair','1'); }catch(e){}
+  document.body.classList.add('hb-un');
+  document.dispatchEvent(new Event('hb:unlocked'));
+}
+function hbCard(){
+  const d=document.createElement('div');
+  d.id='hbCard';
+  d.innerHTML='<div class="hb-tag">完整墙图 · 未解锁</div>'
+    +'<h4>这四道墙，是谁垒的</h4>'
+    +'<p>最薄的那道、每道墙是谁垒的、先拆哪一道、以及留给你的那个问题——都在这下面。</p>'
+    +'<button id="hbBuy">复制主页链接 · 去小红书解锁</button>'
+    +'<p class="hb-sub">复制后打开小红书，会跳到我主页<br>点私信把截图发我，0.89 给码，永久有效</p>'
+    +'<div class="hb-inp"><input id="hbCode" maxlength="8" placeholder="已有授权码"><button id="hbOk">解锁</button></div>'
+    +'<p id="hbErr"></p>';
+  return d;
+}
+document.addEventListener('click',e=>{
+  const t=e.target; if(!t||!t.id) return;
+  if(t.id==='hbBuy'){
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(HB_SHOP); }catch(x){}
+    const ta=document.createElement('textarea'); ta.value=HB_SHOP;
+    ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(x){}
+    document.body.removeChild(ta);
+    t.textContent='已复制 · 现在打开小红书'; t.classList.add('done');
+    setTimeout(()=>{ t.textContent='复制主页链接 · 去小红书解锁'; t.classList.remove('done'); },3600);
+  }
+  if(t.id==='hbOk'){
+    const v=((document.getElementById('hbCode')||{}).value||'').trim().toUpperCase();
+    if(v===HB_CODE) hbSetUn();
+    else { const er=document.getElementById('hbErr'); if(er) er.textContent='码不对。没有的话，复制上面链接去小红书私信我'; }
+  }
+});
+
+/* ══════════ 分享卡 ══════════ */
+function wrapText(c,t,x,y,maxW,lh){
+  let line='',yy=y;
+  for(const ch of t){
+    const s=line+ch;
+    if(c.measureText(s).width>maxW&&line){c.fillText(line,x,yy);line=ch;yy+=lh}
+    else line=s;
+  }
+  if(line) c.fillText(line,x,yy);
+  return yy;
+}
+function shareCard(walls,total,verdict,main){
+  const cv=document.getElementById('cv'), c=cv.getContext('2d');
+  const W=1080,H=1440;
+  const MONO='"SF Mono",Menlo,Consolas,monospace';
+  const SANS='"PingFang SC","Microsoft YaHei",sans-serif';
+
+  c.fillStyle='#0E1310'; c.fillRect(0,0,W,H);
+  // 网格
+  c.strokeStyle='rgba(233,229,218,.045)'; c.lineWidth=1;
+  for(let x=0;x<W;x+=54){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,H); c.stroke(); }
+  for(let y=0;y<H;y+=54){ c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); }
+
+  c.fillStyle='#FF6A13'; c.fillRect(72,84,44,6);
+  c.fillStyle='#E9E5DA'; c.font=`700 25px ${SANS}`;
+  c.fillText('你们之间有几道墙', 72, 128);
+  c.fillStyle='#4A534B'; c.font=`400 14px ${MONO}`;
+  c.fillText('WALL MAP', 72, 154);
+
+  c.fillStyle='#E9E5DA'; c.font=`200 170px ${MONO}`;
+  c.fillText(String(walls.length), 64, 372);
+  c.fillStyle='#FF6A13'; c.font=`400 40px ${SANS}`;
+  c.fillText('道墙', 64+c.measureText(String(walls.length)).width*7.2, 372);
+  c.fillStyle='#4A534B'; c.font=`400 14px ${MONO}`;
+  c.fillText('AVG THICKNESS '+total, 72, 410);
+
+  c.fillStyle='#E9E5DA'; c.font=`700 34px ${SANS}`;
+  wrapText(c, verdict.replace(/<\/?em>/g,''), 72, 480, W-144, 50);
+
+  // 四道墙
+  let y=600;
+  walls.forEach(w=>{
+    c.fillStyle='#8E958A'; c.font=`500 20px ${SANS}`;
+    c.fillText(w.x.n, 72, y+4);
+    c.fillStyle='#4A534B'; c.font=`400 12px ${MONO}`;
+    c.fillText(w.x.e, 140, y+4);
+    c.fillStyle='#232A26'; c.fillRect(72, y+18, W-144, 18);
+    c.save();
+    c.beginPath(); c.rect(72,y+18, (W-144)*w.t/100, 18); c.clip();
+    c.fillStyle='#FF6A13';
+    for(let xx=-18;xx<W;xx+=9){ c.beginPath(); c.moveTo(xx,y+36); c.lineTo(xx+12,y+18); c.lineTo(xx+15,y+18); c.lineTo(xx+3,y+36); c.closePath(); c.fill(); }
+    c.restore();
+    c.textAlign='right'; c.fillStyle='#FF6A13'; c.font=`400 16px ${MONO}`;
+    c.fillText(String(w.t), W-72, y+4); c.textAlign='left';
+    y+=92;
+  });
+
+  // 最厚
+  y+=24;
+  c.strokeStyle='rgba(233,229,218,.16)';
+  c.beginPath(); c.moveTo(72,y); c.lineTo(W-72,y); c.stroke();
+  c.fillStyle='#4A534B'; c.font=`400 13px ${MONO}`;
+  c.fillText('THICKEST · '+main.x.n+' '+main.t, 72, y+40);
+  c.fillStyle='#E9E5DA'; c.font=`400 22px ${SANS}`;
+  wrapText(c, WALL[main.x.k][main.lv[1]], 72, y+80, W-144, 34);
+
+  c.strokeStyle='rgba(233,229,218,.16)';
+  c.beginPath(); c.moveTo(72,1300); c.lineTo(W-72,1300); c.stroke();
+  c.fillStyle='#4A534B'; c.font=`400 14px ${MONO}`;
+  c.fillText('12 SCENES · 4 WALLS', 72, 1340);
+  c.textAlign='right'; c.fillStyle='#FF6A13';
+  c.fillText('完整墙图 · 小红书搜「软桃酱子」', W-72, 1340); c.textAlign='left';
+
+  document.getElementById('shareImg').src=cv.toDataURL('image/jpeg',0.94);
+  document.getElementById('modal').classList.add('on');
+}
+document.getElementById('mclose').onclick=()=>document.getElementById('modal').classList.remove('on');
+document.getElementById('modal').onclick=e=>{ if(e.target.id==='modal') e.currentTarget.classList.remove('on'); };
+
+/* ══════════ 启动 ══════════ */
+(function boot(){
+  if(hbUnlocked()) document.body.classList.add('hb-un');
+  const m=location.hash.match(/[#&]k=([A-Za-z0-9]+)/);
+  if(m && m[1].toUpperCase()===HB_CODE){ try{localStorage.setItem('hb_ok_pair','1');}catch(e){} document.body.classList.add('hb-un'); }
+
+  const h=location.hash.replace(/^#/,'');
+  const p=new URLSearchParams(h);
+  const s=p.get('s'), r=p.get('r'), me=p.get('me')||'him';
+  if(r && r.includes('-')){
+    const [A,B]=r.split('-');
+    if(dec(A)&&dec(B)){ showReport(dec(A),dec(B),me); return; }
+  }
+  if(s && dec(s)){ INVITE=s; ans=[]; step=0; quiz('B'); return; }
+  home();
+})();
+</script>
+</body>
+</html>
