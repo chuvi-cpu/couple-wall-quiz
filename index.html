@@ -31,7 +31,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 /* 顶栏 */
 .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;border-bottom:1px solid var(--line)}
-.top b{font-size:11.5px;letter-spacing:.08em;font-weight:700}
+.top b{font-size:13px;letter-spacing:.04em;font-weight:800}
 .top span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--dim2)}
 
 /* 首页 */
@@ -278,6 +278,7 @@ function toPct(s){
 const WALL={
  D:{
   head:'靠得多近',
+  none:'不是墙。你们对"多近"的胃口几乎一样，这件事不用再商量。',
   thin:'这道墙很薄。你们对"要多黏"的胃口差不多，不会一个人贴着、一个人退着。',
   mid:'你在靠近这件事上，比他多要一点（或少要一点）。这种差不会吵架，但会累——一个人总在等，一个人总在被等。',
   thick:'这道墙最厚。一个觉得"在一起就该在一起"，一个觉得"各自待着才是舒服"。这不是爱不爱的问题，是两套默认设置。',
@@ -285,6 +286,7 @@ const WALL={
  },
  S:{
   head:'说不说得出口',
+  none:'不是墙。难受的时候说不说，你们是一个节奏。',
   thin:'这道墙很薄。难受的时候，你们说和不说，节奏对得上。',
   mid:'一个习惯当场说，一个习惯先自己消化。你以为他不说就是没事，他以为你说了就是在闹。',
   thick:'这道墙最厚。一个把所有话咽下去，一个非要问到底。追的人越追，躲的人越躲——这是最容易耗尽的一种。',
@@ -292,6 +294,7 @@ const WALL={
  },
  R:{
   head:'怎么收场',
+  none:'不是墙。吵完怎么收，你们用的是同一套办法。',
   thin:'这道墙很薄。吵完怎么和好，你们的节奏一致。',
   mid:'一个要当场说清，一个需要先离开那个场。差的不是态度，是恢复速度。',
   thick:'这道墙最厚。一个人睡不着要说完，一个人只想先睡。你们不是不合，是用不同的方式止血。',
@@ -299,6 +302,7 @@ const WALL={
  },
  G:{
   head:'往哪走',
+  none:'不是墙。这段关系往哪走，你们想的是同一件事。',
   thin:'这道墙很薄。你们对这段关系要什么，落在同一个水平线上。',
   mid:'一个想要明确的说法，一个觉得走着看就行。松的那个人会觉得自己总在被考核。',
   thick:'这道墙最厚。一个已经在想三年后，一个连下个月都不想谈。这不是谁对，是你们站在不同的时间点上。',
@@ -306,7 +310,7 @@ const WALL={
  }
 };
 function wallLevel(t){
-  if(t<12) return ['不是墙','thin'];
+  if(t<12) return ['不是墙','none'];
   if(t<25) return ['薄墙','thin'];
   if(t<45) return ['中等','mid'];
   if(t<70) return ['厚墙','thick'];
