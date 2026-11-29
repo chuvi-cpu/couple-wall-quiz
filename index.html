@@ -137,6 +137,62 @@ textarea{width:100%;background:none;border:0;color:var(--ink);font-family:var(--
 .tagline{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--acc);
   border:1px solid rgba(255,106,19,.4);padding:2px 7px;margin-bottom:10px}
 
+/* 报告增强 */
+.rp-nav{position:sticky;top:0;z-index:20;display:flex;gap:0;overflow-x:auto;background:rgba(14,19,16,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);margin:0 -18px 14px;padding:0 14px;
+  scrollbar-width:none}
+.rp-nav::-webkit-scrollbar{display:none}
+.rp-nav a{flex:0 0 auto;padding:11px 10px;font-size:11px;letter-spacing:.02em;color:#7E857B;text-decoration:none;
+  border-bottom:2px solid transparent;white-space:nowrap}
+.rp-nav a:active{color:var(--acc)}
+
+.dwall{border:1px solid var(--line);padding:15px 13px 12px;margin:0 0 12px;background:#111614}
+.dwall-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.dwall-h b{font-family:var(--mono);font-size:9.5px;color:var(--acc);font-weight:400;letter-spacing:.1em}
+.dwall-h span{flex:1;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.dwall-h s{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--acc);text-decoration:none}
+.dwall-lv{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--dim2);margin:6px 0 11px}
+.dwall p{font-size:12px;line-height:1.95;color:#A9B0A6;margin:0 0 12px}
+.dwall-sub{border-left:2px solid rgba(255,106,19,.35);padding-left:10px;margin:0 0 11px}
+.dwall-sub em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.12em;color:var(--acc);
+  font-family:var(--mono);margin-bottom:4px}
+.dwall-sub p{font-size:11.5px;color:#969D93;margin:0}
+
+.qv-lead{font-size:11.5px !important;color:#8A9187 !important;line-height:1.9 !important;margin:0 0 14px !important}
+.qv{border-bottom:1px solid var(--line2);padding:13px 0}
+.qv-q{font-size:12.5px;line-height:1.8;color:var(--ink);margin-bottom:9px}
+.qv-q b{font-family:var(--mono);font-size:9px;color:var(--acc);font-weight:400;margin-right:8px;letter-spacing:.1em}
+.qv-r{display:flex;gap:9px;align-items:flex-start;margin-bottom:5px}
+.qv-r span{flex:0 0 66px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--dim2);padding-top:3px}
+.qv-r p{flex:1;font-size:11.5px;line-height:1.75;color:#A9B0A6;margin:0}
+.qv-d{margin-top:8px;padding:8px 10px;font-size:11px;line-height:1.8;color:#8E958A;
+  background:rgba(233,229,218,.035);border-left:2px solid var(--line2)}
+.qv-diff .qv-d{border-left-color:rgba(255,106,19,.55);color:#B4BBB0}
+.qv-d b{color:var(--acc);font-weight:700;margin-right:6px}
+.qv-same .qv-d{color:#6E756B}
+
+.inst{margin:12px 0 14px;padding:12px 13px;border:1px dashed rgba(233,229,218,.14)}
+.inst em{display:block;font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
+  color:var(--acc);margin-bottom:9px}
+.inst p{font-size:11.5px;line-height:1.9;color:#A9B0A6;margin:0 0 7px}
+.inst p:last-child{margin-bottom:0}
+.inst p b{color:var(--acc);font-family:var(--mono);font-size:10px;margin-right:5px}
+
+.two-side{display:grid;gap:9px;margin-top:4px}
+.two-side>div{padding:11px 12px;background:#111614;border:1px solid var(--line)}
+.two-side em{display:block;font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;
+  color:var(--dim2);margin-bottom:5px}
+.two-side p{font-size:11.5px;line-height:1.8;color:#B4BBB0;margin:0}
+
+.rz{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.rz b{flex:0 0 auto;font-family:var(--mono);font-size:9px;color:var(--acc);font-weight:400;padding-top:3px}
+.rz p{flex:1;font-size:11.5px;line-height:1.85;color:#A9B0A6;margin:0}
+.blk-sub{border-top:1px solid var(--line2);margin-top:16px;padding-top:14px}
+
+.lead-wall{margin:18px 0 6px}
+.lw-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--dim2);margin-bottom:9px}
+
+
 /* 解锁 */
 .hb-lock{max-height:170px;overflow:hidden;pointer-events:none;user-select:none;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
@@ -309,6 +365,89 @@ const WALL={
   fix:'把"你想要什么"写成三句话，具体到行为和频率，交换看。你可能会发现，你们要的东西不冲突，只是从来没说清。'
  }
 };
+/* ══════════ 深度解读数据 ══════════ */
+const BIAS={
+ D:{hi:'你要的更近。你要的是「在一起」这件事本身——同框、同步、同频；他以为「各过各的、有事都在」就是在一起。你每一次没被接住的靠近，都会被身体记住，下次你就会提前退半步。',
+    lo:'他要的更近。他可能会用很笨的方式找你——「在干嘛」「吃了吗」——而你读成了查岗。他要的不是控制，是一个「你还在」的回执。'},
+ S:{hi:'你更愿意当面讲。讲的时候你以为在沟通，他听到的是指责；他一开始解释，你就更觉得他在辩解。同一段话，你出口是求助，他入耳是审判。',
+    lo:'他更愿意当面讲。他讲的时候语速会快、会重复，你听到的是挑剔，于是你更沉默。他一停，你就更确定「说了也没用」。'},
+ R:{hi:'你需要当场收尾。事情没落地你睡不着，他能睡着——不是他不难受，是他处理不了那种浓度，先把自己关机了。你追着要把话说完，他躲得更远。',
+    lo:'他能当场收尾，你会先冷。你以为冷一冷是给彼此台阶，他以为你在惩罚他，于是他也端起来。两个人都在等对方先低头，等的其实是同一件事。'},
+ G:{hi:'你要一个说法。你不是在逼婚，你是受不了模糊——模糊对你来说不是自由，是悬空。你要的往往只是一个「我们现在算什么」，不是一张时间表。',
+    lo:'他要一个说法，你怕被推着走。你不是不想有以后，你怕现在定下来的那个以后，把你还想试的东西都关掉。'}
+};
+const MISREAD={
+ D:'你以为他不想靠近，其实他只是不会用你要的方式靠近。他的靠近是「事情帮你办了」，你的靠近是「你陪我坐一会儿」。',
+ S:'你以为他不说是不在乎，其实他把「不给你添麻烦」当成了体贴。他从小被教的就是：情绪自己处理，说出来是软弱。',
+ R:'你以为他先睡是不在乎，其实他用睡觉躲开他处理不了的场面。他醒着的时候，比谁都想把这事翻过去。',
+ G:'你以为他在躲，其实他怕说错话把关系说死。他说「顺其自然」的时候，通常是在说「我还没想好，但我不想失去你」。'
+};
+const REL={
+ D:{n:'并排走，但没牵手的两个人',s:'你们的距离问题不在远近，在方式。他要的是同一件事，只是表达得像不在意。',
+    m:['你说了三次想去的地方，他记得安排，但从来没说过「我也想跟你去」','他半夜给你点了外卖，第二天一句没提','你们并排坐着各看各的手机，谁都觉得差点什么'],
+    a:'你要的不是他做事，是他主动。',b:'他要的不是你独立，是你需要他。'},
+ S:{n:'都在等对方先开口',s:'你们不是没话说，是都在等一个安全的开口方式。等着等着，话就过期了。',
+    m:['你想说今天很难受，看他一眼，他正忙，就算了','他其实也有话，看你脸色不好，也咽回去了','最后两个人在同一张床上，各自刷手机到一点'],
+    a:'我怕说出来变成吵架。',b:'我不知道说了会不会被嫌烦。'},
+ R:{n:'吵得起来，收不了场',s:'你们不缺表达，缺的是结尾。每次冲突都停在半空，然后靠时间把它糊过去。',
+    m:['一句「你随便」之后，冷战两天','第三天他买了你爱吃的东西，谁都不提那件事','下一次吵架，那句没说完的话又回来了'],
+    a:'我要的是一个说法，不是一个蛋糕。',b:'我买了东西就是道歉了，你为什么还要提。'},
+ G:{n:'一个在问去哪，一个在看脚下',s:'你们的日常没问题，一聊以后就卡。不是不爱，是对「确定」的胃口不一样。',
+    m:['你说「我们以后住哪」，他说「再说吧」','他规划了下个月的旅行，但没提明年','你问「我们算什么」，他笑了一下，把话题岔开'],
+    a:'我要的是一个坐标，不是承诺。',b:'我怕现在说死了，以后做不到。'},
+ DS:{n:'一个想贴近，一个在忍',s:'最想靠近的那个人，往往最不敢说；最能说的那个，往往已经退到安全距离。',
+    m:['你想抱他，伸手到一半收回来','他察觉到了，但装作没看见','你们最亲密的时刻，是吵架之后的那次和好'],
+    a:'我要你主动一次。',b:'我怕我一主动，就显得我很需要你。'},
+ DR:{n:'想靠近的人，被吵架推远',s:'你的靠近常被误读成挑事，他的收场常被误读成敷衍。两个人都在受伤，都觉得自己是让步的那个。',
+    m:['你只是想问问，他说「又来了」','他沉默，你声音就大了','冷战到第三天，你已经不想说了，他还是买了东西回来'],
+    a:'我不是要吵，我是想被听见。',b:'我不是不理你，我是怕越说越糟。'},
+ DG:{n:'感情没问题，方向有问题',s:'你们在一起是舒服的，一谈未来就变成谈判。这是最可惜的一种墙——墙两边的人都还爱着。',
+    m:['周末过得很好，回家的路上你问「我们这样到什么时候」，气氛就没了','他说「现在不是挺好吗」，你听见的是「我不想变」','你开始在朋友面前回避「你们什么打算」这个问题'],
+    a:'我不是催你，我是想知道我在哪。',b:'我不是不想，我是怕说了做不到。'},
+ SR:{n:'说不出口的，最后都变成吵',s:'你们的冲突从来不是当下这件事，是攒下来的那些没说。一开口就是结算，所以每次都格外凶。',
+    m:['一件小事引爆，吵的内容全是三个月前的旧账','他说「你怎么又提这个」，你说「因为你从来没解决」','吵完谁都不服，因为真正想说的那句始终没说'],
+    a:'我提旧账，是因为新的那次我没敢说。',b:'我以为过去了，原来你一直在记。'},
+ SG:{n:'不讲清楚，也不说去哪',s:'你们有一种默契的沉默：难受不说，以后不谈。日子过得下去，但两个人都在心里留了一手。',
+    m:['你想聊以后，看他状态不好，就算了','他其实也想过，觉得说了你会有压力','你们最深入的一次对话，是在刚在一起的时候'],
+    a:'我怕一开口，这段关系就得给个答案。',b:'我怕一开口，你会觉得我在逼你。'},
+ RG:{n:'怎么收场和往哪走，是同一件事',s:'你们每次吵的其实都是「我们到底要去哪」。收不了场，是因为方向没定；方向没定，是因为没人敢先摊牌。',
+    m:['从「你为什么不回消息」吵到「你到底想不想继续」','他说「你想太多了」，你说「你从来不给准话」','吵完他睡着了，你盯着天花板想这段关系还有没有下一站'],
+    a:'我要的不是赢，是一个答案。',b:'我给不了答案，所以我只能躲。'}
+};
+const REDZONE={
+ D:['别用「减少联系」来测试他在不在乎——他大概率读成「她需要空间」，然后真的给你空间','别在他忙的时候要情绪回应，那一次拒绝会被你记很久，而他根本不知道自己拒绝过什么','别拿别人家的男朋友做对照，他要的是「你选了我」，不是「我比谁好」'],
+ S:['别用「没事」开头。这两个字一出口，后面的话就都变成试探','别在他解释的时候打断，他一被打断就会彻底关机','别指望他主动问「你怎么了」，他等你说的信号，往往是一个眼神'],
+ R:['别在深夜谈。夜里两个人的承受力都只剩三成，说出来的话收不回去','别用沉默当惩罚。他分不清「你需要时间」和「你在罚我」','别让「买东西道歉」成为唯一出口。东西可以买，那句话还是得说'],
+ G:['别用「你是不是不想负责」开场，这句话一出来，他就只剩防守','别把「顺其自然」当成拒绝，它多数时候等于「我还没想清楚」','别自己一个人把未来想完，再来问他同不同意']
+};
+const GOOD={
+ D:'你们对亲密的胃口接近。这意味着一件事：不用演。你想靠近的时候，他不会觉得你黏；他想独处的时候，你也不会觉得被丢下。',
+ S:'你们说和不说，节奏是合得上的。谁都不用猜对方「是不是在憋着」，这种安全感比甜言蜜语值钱。',
+ R:'你们吵完能收。这是很多关系卡死的地方——你们居然能过去，说明两个人都不想拿这件事惩罚对方。',
+ G:'你们对未来的胃口对得上。不用谁催谁，也不用谁等谁，这在二十几岁的关系里很少见。'
+};
+const PLAN={
+ D:['这周找一次，直接说「我想要你主动一次」，不要说「你从来不主动」','下一次你想靠近时，别收手，把那个动作做完','给他一个明确的、他能做到的小指令，比如「今晚十点给我打个电话」'],
+ S:['这周挑一个不吵的时候，说一件「其实我那天有点难受」的小事','约定一个信号：你说「我有点事想说」，他就先放下手机','他开口的时候，先复述一遍他的话，再讲你的'],
+ R:['吵到情绪最高的时候，任何一方可以说「停十分钟」，十分钟后必须回来','把「买东西道歉」换成一句话：我刚才哪句说得不对','冷战不超过一晚，第二天必须有人提一次，哪怕只提一句'],
+ G:['这周只问一个小问题：「你想象里，我们明年这个时候在干嘛」','别问「我们算什么」，问「你想要什么样的日子」，后者他能答','他躲的时候，告诉他「我不是要你现在定，我要知道你在想」']
+};
+
+const QDIFF=[
+ '一个在追问，一个在等。追问的人怕被关在门外，等的人怕说错话。',
+ '一个把失望说出来，一个把失望收起来。收起来的那次不会消失，会记账。',
+ '一个人要的是抱，一个人给的是纸巾。都在给，只是给的不是对方要的。',
+ '一个要问，一个觉得被审。问的人要的是安心，被问的人要的是信任。',
+ '一个在提醒，一个在被记账。提醒变成指控，只差一次语气。',
+ '一个要当场落地，一个需要先停机。停机的人不是不在乎，是处理不了。',
+ '一个想被带进他的世界，一个以为你需要自己的空间。',
+ '一个要人到，一个给方案。方案没错，只是那一刻不管用。',
+ '一个在测心意，一个在完成任务。任务做得再好也不算心意。',
+ '一个要坐标，一个怕被钉死。',
+ '一个在说真话，一个在听否定。',
+ '一个要现在，一个要明天。时间差就是距离。'
+];
+
 function wallLevel(t){
   if(t<12) return ['不是墙','none'];
   if(t<25) return ['薄墙','thin'];
@@ -518,9 +657,52 @@ function showReport(a1,a2,me){
     </div>`;
   }).join('');
 
+  /* 关系模式 */
+  const k1=walls[0].x.k, k2=walls[1].x.k;
+  const modeKey = (walls[0].t-walls[1].t>18) ? k1
+    : [k1,k2].sort((m,n)=>'DSRG'.indexOf(m)-'DSRG'.indexOf(n)).join('');
+  const mode=REL[modeKey]||REL[k1];
+
+  /* 你的答案 / 你以为的他 */
+  const youAns  = meIsA ? a1 : a2;
+  const otherAns= meIsA ? a2 : a1;
+
+  /* 四道墙逐条 */
+  const deepArr=walls.map((w,i)=>{
+    const side = w.a>=w.b ? 'hi' : 'lo';
+    return `<div class="dwall">
+      <div class="dwall-h"><b>${String(i+1).padStart(2,'0')}</b>
+        <span>${w.x.n} · ${w.x.e}</span><s>${w.t}</s></div>
+      <div class="wrow-t"><i style="width:${w.t}%"></i></div>
+      <div class="dwall-lv">${w.lv[0]} — ${w.x.lo} ↔ ${w.x.hi}</div>
+      <p>${WALL[w.x.k][w.lv[1]]}</p>
+      <div class="dwall-sub"><em>你要的这边</em><p>${BIAS[w.x.k][side]}</p></div>
+      <div class="dwall-sub"><em>最容易误读的地方</em><p>${MISREAD[w.x.k]}</p></div>
+    </div>`;
+  });
+  const deepMain=deepArr[0], deepRest=deepArr.slice(1).join('');
+
+  /* 12 个场景对照 */
+  const qrows=QS.map((Q,i)=>{
+    const y=youAns[i], o=otherAns[i];
+    const same = y===o;
+    const yl=Q.o[y].l, ol=Q.o[o].l;
+    return `<div class="qv ${same?'qv-same':'qv-diff'}">
+      <div class="qv-q"><b>${String(i+1).padStart(2,'0')}</b>${Q.q}</div>
+      <div class="qv-r"><span>你</span><p>${yl}</p></div>
+      <div class="qv-r"><span>你以为的他</span><p>${ol}</p></div>
+      <div class="qv-d">${same?'这一题你们对得上。':'<b>差在这里</b>' + QDIFF[i]}</div>
+    </div>`;
+  }).join('');
+  const sameCnt = youAns.filter((v,i)=>v===otherAns[i]).length;
+
   app.innerHTML=`
   ${hdr('WALL MAP')}
-  <section class="rp">
+  <nav class="rp-nav">
+    <a href="#s0">总览</a><a href="#s1">四道墙</a><a href="#s2">12 个场景</a>
+    <a href="#s3">你们的模式</a><a href="#s4">雷区</a><a href="#s5">没墙的地方</a><a href="#s6">拆墙</a>
+  </nav>
+  <section class="rp" id="s0">
     <div class="rp-k">WALL MAP / 墙体分布</div>
     <div class="score"><b>${walls.length}</b><i>道</i></div>
     <div class="score-l">AVG THICKNESS · 平均厚度 ${total}</div>
@@ -532,30 +714,64 @@ function showReport(a1,a2,me){
       ${rows}
     </div>
 
-    <div class="blk">
-      <h3><b>01</b>最厚的一道 · ${main.x.n}（${main.t}）</h3>
-      <span class="tagline">${main.lv[0]} / ${main.x.q}</span>
-      <p>${main.lv[1]==='none'?'四道里它最高，但都不高。':main.lv[1]==='thin'?'四道里它最高，绝对值也不高。':''}${WALL[main.x.k][main.lv[1]]}</p>
+    <div class="lead-wall">
+      <div class="lw-k">THICKEST · 最厚的一道</div>
+      ${deepMain}
     </div>
 
-    <div class="blk">
-      <h3><b>02</b>最薄的一道 · ${thin.x.n}（${thin.t}）</h3>
-      <p>${WALL[thin.x.k][thin.lv[1]]}</p>
+    <div class="blk" id="s1">
+      <h3><b>01</b>另外三道，也各自成墙</h3>
+      <span class="tagline">每道墙都有两侧：你要的，和他要的</span>
+      ${deepRest}
     </div>
 
-    <div class="blk">
-      <h3><b>03</b>这道墙是谁垒的</h3>
-      <p id="whoWall"></p>
+    <div class="blk" id="s2">
+      <h3><b>02</b>12 个场景，你们各选了哪个</h3>
+      <span class="tagline">${sameCnt} / 12 一致 · 剩下的 ${12-sameCnt} 处就是墙的原材料</span>
+      <p class="qv-lead">左边是你答的，右边是你替他答的。同一个场景，两种反应——差别不在对错，在于你看到的是哪个版本的他。</p>
+      ${qrows}
     </div>
 
-    <div class="blk">
-      <h3><b>04</b>先拆哪一道</h3>
+    <div class="blk" id="s3">
+      <h3><b>03</b>你们是哪种模式 · ${mode.n}</h3>
+      <p>${mode.s}</p>
+      <div class="inst"><em>这种模式长这样</em>
+        ${mode.m.map(t=>'<p>· '+t+'</p>').join('')}
+      </div>
+      <div class="two-side">
+        <div><em>你的潜台词</em><p>${mode.a}</p></div>
+        <div><em>他那边的潜台词</em><p>${mode.b}</p></div>
+      </div>
+    </div>
+
+    <div class="blk" id="s4">
+      <h3><b>04</b>三处雷区</h3>
+      <p>这三个地方不是「容易吵」，是<b>一碰就会把墙再加厚一层</b>。不是让你回避，是让你知道踩上去会发生什么。</p>
+      ${REDZONE[main.x.k].map((t,i)=>`<div class="rz"><b>${String(i+1).padStart(2,'0')}</b><p>${t}</p></div>`).join('')}
+    </div>
+
+    <div class="blk" id="s5">
+      <h3><b>05</b>没墙的地方 · ${thin.x.n}（${thin.t}）</h3>
+      <p>报告都在讲差，这一块讲合。${GOOD[thin.x.k]}</p>
+      <p class="qv-lead">这道墙只有 ${thin.t} 分。它不构成问题，它是你们本来就同频的地方——别把它当成理所当然，很多人在这一步就卡死了。</p>
+    </div>
+
+    <div class="blk" id="s6">
+      <h3><b>06</b>先拆哪一道</h3>
       <p>${WALL[main.x.k].fix}</p>
+      <div class="inst"><em>具体三步，从这周开始</em>
+        ${PLAN[main.x.k].map((t,i)=>`<p><b>${i+1}.</b> ${t}</p>`).join('')}
+      </div>
+      <div class="blk-sub">
+        <h3><b>07</b>这道墙是谁垒的</h3>
+        <p id="whoWall"></p>
+      </div>
     </div>
 
-    <div class="blk">
-      <h3><b>05</b>留给你的一个问题</h3>
+    <div class="blk" id="s7">
+      <h3><b>08</b>留给你的一个问题</h3>
       <p id="lastQ"></p>
+      <p class="qv-lead">这个问题没有标准答案，也不需要在今天回答。它只是提醒你：墙的厚度是量出来的，拆不拆是你选的。</p>
     </div>
 
     <div class="acts">
@@ -590,8 +806,8 @@ function showReport(a1,a2,me){
   if(!hbUnlocked() && blks.length>=5){
     const wrap=document.createElement('div');
     wrap.className='hb-lock';
-    blks[1].parentNode.insertBefore(wrap,blks[1]);
-    blks.slice(1).forEach(b=>wrap.appendChild(b));
+    blks[0].parentNode.insertBefore(wrap,blks[0]);
+    blks.forEach(b=>wrap.appendChild(b));
     wrap.parentNode.insertBefore(hbCard(),wrap);
   }
 
@@ -619,8 +835,8 @@ function hbCard(){
   const d=document.createElement('div');
   d.id='hbCard';
   d.innerHTML='<div class="hb-tag">完整墙图 · 未解锁</div>'
-    +'<h4>这四道墙，是谁垒的</h4>'
-    +'<p>最薄的那道、每道墙是谁垒的、先拆哪一道、以及留给你的那个问题——都在这下面。</p>'
+    +'<h4>后面还有七块</h4>'
+    +'<p>另外三道墙的剖析、12 个场景的逐条对照、你们属于哪种模式、三处雷区、没墙的地方、拆墙三步，还有留给你的那个问题。</p>'
     +'<button id="hbBuy">复制主页链接 · 去小红书解锁</button>'
     +'<p class="hb-sub">复制后打开小红书，会跳到我主页<br>点私信把截图发我，0.89 给码，永久有效</p>'
     +'<div class="hb-inp"><input id="hbCode" maxlength="8" placeholder="已有授权码"><button id="hbOk">解锁</button></div>'
